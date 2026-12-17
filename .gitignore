@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+dist/node_modules/
+
+# Lock files for dependencies (keeping these for consistency)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Build outputs (dist is the actual site, so we keep it)
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
