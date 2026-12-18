@@ -1,0 +1,159 @@
+/* A readable student badge with a single, gentle vertical motion. */
+.hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); gap: 32px; align-items: center; }
+.hero-copy { grid-column: 1; grid-row: 1; min-width: 0; }
+.hero-copy h1 { font-size: clamp(40px, 4.4vw, 66px); }
+.hero-art.student-id-scene { position: relative; inset: auto; grid-column: 2; grid-row: 1; width: 100%; height: auto; min-height: 560px; z-index: 2; opacity: 1; mask-image: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.student-id-float { width: min(100%, 310px); padding-top: 72px; position: relative; animation: student-id-bob 5s ease-in-out infinite; }
+.id-lanyard { position: absolute; top: -54px; left: 50%; transform: translateX(-50%); width: 190px; height: 126px; background: none; border: 0; box-shadow: none; pointer-events: none; }
+.id-lanyard::before, .id-lanyard::after { content: ''; position: absolute; top: 0; width: 38px; height: 126px; border: 1px solid #d3bd5580; border-radius: 3px; box-shadow: 3px 4px 8px #0007; }
+.id-lanyard::before { left: 38px; transform: rotate(15deg); transform-origin: 50% 0; background: linear-gradient(155deg, transparent 0 57%, #e3c82c 57% 60%, transparent 60% 64%, #f4f0dc 64% 67%, transparent 67% 71%, #f4f0dc 71% 74%, transparent 74%), linear-gradient(90deg, #08090b, #282a21 25%, #44462a 53%, #191a16 77%, #08090b); }
+.id-lanyard::after { right: 38px; transform: rotate(-15deg); transform-origin: 50% 0; background: linear-gradient(155deg, transparent 0 57%, #e3c82c 57% 60%, transparent 60% 64%, #f4f0dc 64% 67%, transparent 67% 71%, #f4f0dc 71% 74%, transparent 74%), linear-gradient(90deg, #08090b, #20221c 24%, #4a4828 52%, #1b1b16 77%, #08090b); }
+.lanyard-label { position: absolute; z-index: 1; top: 12px; color: #f4f0dc; font-size: 7px; font-weight: 700; letter-spacing: 1px; writing-mode: vertical-rl; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+.lanyard-label-left { left: 48px; transform: rotate(15deg); }
+.lanyard-label-right { right: 45px; transform: rotate(-15deg); }
+.id-clip { position: absolute; top: 60px; left: calc(50% - 12px); width: 24px; height: 35px; border: 5px solid #b9c9c2; border-radius: 7px; background: #243e34; z-index: 2; box-shadow: 2px 3px 5px #0005; }
+.student-id { position: relative; overflow: hidden; color: #213d2d; border: 8px solid #c4d4c8; border-radius: 15px; padding: 15px 0 0; background: linear-gradient(155deg, #fffef3 0%, #f1f4e8 65%, #c5d8c6 100%); box-shadow: 0 24px 55px #0007, 0 0 0 2px #ffffff55, inset 0 0 0 2px #9dac9a; }
+.student-id::after { content: ''; position: absolute; inset: 0; border-radius: 7px; border: 2px solid #fff9; pointer-events: none; background: linear-gradient(115deg, #fff3, transparent 30%, transparent 80%, #fff2); }
+.id-slot { width: 64px; height: 7px; background: #547563; border-radius: 8px; margin: 0 auto 19px; box-shadow: inset 0 2px 3px #0008; }
+.id-heading { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0 12px; font-size: 14px; font-weight: 500; letter-spacing: .3px; line-height: 1.4; white-space: nowrap; }
+.id-photo-wrap { position: relative; margin: 28px auto 24px; width: 146px; height: 173px; background: #d9dfd2; overflow: hidden; border: 1px solid #a6bba9; border-radius: 4px; box-shadow: 0 3px 10px #213d2d12; }
+.id-photo-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.id-details { position: relative; text-align: center; padding: 18px 12px 16px; background: linear-gradient(165deg, #dae7d491, #a9c6af99); border-top: 1px solid #c6d5be; }
+.id-details h2 { margin: 0; color: #203d2c; font: 750 17px/1.35 Arial, sans-serif; letter-spacing: -.4px; text-wrap: balance; }
+.id-details .id-number { margin: 5px 0 0; color: #294b34; font: 750 19px/1.5 Arial, sans-serif; letter-spacing: .5px; }
+.id-course { padding: 17px 6px; background: #174b34; color: #f3f5df; font-size: 15px; font-weight: 700; text-align: center; line-height: 1.5; }
+.id-caption { margin-top: 30px; font-size: 11px; letter-spacing: 1px; color: #bdcae9; padding: 8px; }
+.id-caption span { margin-left: 12px; }
+.id-caption:hover { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+@keyframes student-id-bob { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-.6deg); } 50% { transform: translate3d(0, -12px, 0) rotate(.6deg); } }
+.student-id-float { animation-duration: 6s; transform-origin: 50% 0; }
+.id-tilt { perspective: 1100px; transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .35s ease-out; }
+.id-rotator { display: grid; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.22, .75, .25, 1); }
+.id-rotator.is-flipped { transform: rotateY(180deg); }
+.id-front, .id-back { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-width: 0; }
+.id-back { transform: rotateY(180deg); padding: 15px 23px 24px; display: flex; flex-direction: column; }
+.id-back-label { margin-top: 18px; color: #506a55; font-size: 9px; letter-spacing: 2px; }
+.id-back h2 { font-size: 30px; color: #214330; margin: 15px 0 0; }
+.id-back p { color: #46614e; font-size: 13px; line-height: 1.7; }
+.id-back dl { margin: 6px 0 20px; }
+.id-back dl > div { border-top: 1px solid #b7c9b7; padding: 12px 0; }
+.id-back dt { color: #57715f; font-size: 8px; letter-spacing: 1.6px; }
+.id-back dd { margin: 4px 0 0; font-size: 12px; line-height: 1.5; }
+.id-back .id-back-motto { margin: auto 0 10px; font: italic 18px/1.4 Georgia, serif; }
+.id-back-handle { color: #365941; font-size: 11px; }
+.id-flip { margin-top: 30px; min-height: 44px; padding: 10px 22px; display: inline-flex; gap: 20px; align-items: center; justify-content: center; background: #c9ddce10; color: #e1eee4; border: 1px solid #91b59a66; border-radius: 24px; font-size: 12px; transition: background .2s, border-color .2s; }
+.id-flip[hidden] { display: none; }
+.id-flip:hover { background: #c9ddce20; border-color: #a4c8ad; }
+.id-caption { margin-top: 7px; }
+.student-id-scene:focus-within .student-id-float { animation-play-state: paused; }
+@media (hover: hover) { .student-id-float:hover { animation-play-state: paused; } }
+.motion-paused .id-tilt, .page-hidden .id-tilt { transform: none; transition: none; }
+.motion-paused .id-rotator { transition: none; }
+@media (prefers-reduced-motion: reduce) { .id-tilt { transform: none; } .id-rotator { transition: none; } }
+@media (max-width: 1100px) { .hero { gap: 24px; grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr); } .hero-copy h1 { font-size: 42px; letter-spacing: -2px; } }
+@media (max-width: 800px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; } .hero-copy { grid-column: 1; grid-row: 1; } .hero-art.student-id-scene { grid-column: 1; grid-row: 2; min-height: 0; margin-bottom: 30px; } .student-id-float { width: min(100%, 300px); } .id-lanyard { top: 0; height: 72px; } .hero-copy h1 { font-size: clamp(38px, 7vw, 58px); } }
+@media (prefers-reduced-motion: reduce) { .student-id-float { animation: none; } }
+
+/* Give the reverse of the badge the calm, editorial feel of a keepsake card. */
+.student-id-float { width: min(100%, 360px); }
+.id-back {
+  min-height: 0;
+  padding: 23px 26px 22px;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 100% 100%, #d6e5d8 0, transparent 48%),
+    linear-gradient(145deg, #fffef5 0%, #f4f5e9 57%, #e5eee3 100%);
+}
+.id-back::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #9eaf9d80;
+  border-radius: 10px;
+  pointer-events: none;
+}
+.id-back .id-slot { margin-bottom: 18px; }
+.id-back-label { margin-top: 7px; font-size: 10px; letter-spacing: 2.2px; font-weight: 600; }
+.id-back h2 { margin-top: 11px; font-size: clamp(29px, 3vw, 36px); letter-spacing: -1.5px; }
+.id-back > p:not(.id-back-motto) { margin: 9px 0 14px; font-size: 15px; line-height: 1.65; }
+.id-back dl { margin: 0 0 12px; }
+.id-back dl > div { padding: 10px 0; border-color: #aebfae; }
+.id-back dt { font-size: 9px; font-weight: 600; letter-spacing: 1.8px; }
+.id-back dd { margin-top: 5px; font-size: 14px; line-height: 1.55; }
+.id-back .id-back-motto { margin-bottom: 12px; font-size: 22px; }
+.id-back-handle { font-size: 13px; }
+.student-id-scene { isolation: isolate; }
+.student-id-scene::before {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 470px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #c2dcc512, transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 800px) {
+  .student-id-float { width: min(100%, 360px); }
+  .id-back { min-height: 0; }
+}
+@media (max-width: 480px) {
+  .student-id-float { width: min(100%, 350px); }
+  .id-back { min-height: 0; padding: 21px 22px 20px; }
+  .id-back .id-slot { margin-bottom: 16px; }
+  .id-back h2 { font-size: 30px; }
+  .id-back dl > div { padding: 9px 0; }
+  .id-back dd { font-size: 13px; }
+  .id-back .id-back-motto { font-size: 20px; }
+}
+
+/* Keep the front face balanced when the back face sets the shared flip height. */
+.id-front {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 18px;
+}
+.id-front .id-slot { flex: 0 0 auto; margin-bottom: 22px; }
+.id-front .id-heading { min-height: 0; width: auto; margin: 0 22px; padding: 0 0 16px; border-bottom: 1px solid #d5dfd1; display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; justify-content: initial; gap: 12px; }
+.id-school-emblem { display: block; width: 62px; height: 62px; object-fit: contain; }
+.id-school-copy { min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left; }
+.id-school-copy strong { color: #294637; font-size: clamp(11px, 1.3vw, 14px); line-height: 1.15; letter-spacing: .1px; white-space: nowrap; }
+.id-school-copy span { color: #637463; font-size: clamp(6px, .72vw, 8px); line-height: 1.35; letter-spacing: .2px; }
+.id-portrait { position: relative; align-self: center; margin: 22px auto 18px; }
+.id-front .id-photo-wrap {
+  flex: 0 0 auto;
+  width: 142px;
+  height: 142px;
+  margin: 0;
+  border-radius: 7px;
+  box-shadow: 0 8px 20px #213d2d20;
+}
+.id-front .id-details { margin-top: auto; padding: 18px 14px 20px; }
+.id-front .id-details h2 { font-size: clamp(15px, 1.45vw, 18px); }
+.id-front .id-details .id-number { font-size: clamp(16px, 1.65vw, 20px); }
+.id-front .id-course { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 13px 10px 15px; letter-spacing: .1px; }
+.id-course-label { color: #c6dbc9; font-size: 8px; font-weight: 600; letter-spacing: 2px; }
+.id-front .id-course strong { font-size: clamp(12px, 1.25vw, 14px); line-height: 1.45; }
+@media (max-width: 800px) {
+  .id-front .id-details h2 { font-size: 17px; }
+  .id-front .id-details .id-number { font-size: 19px; }
+}
+@media (max-width: 380px) {
+  .id-front .id-heading { grid-template-columns: 54px minmax(0, 1fr); gap: 9px; margin-inline: 16px; }
+  .id-school-emblem { width: 54px; height: 54px; }
+  .id-school-copy strong { font-size: 11px; }
+  .id-school-copy span { font-size: 6px; }
+  .id-front .id-photo-wrap { width: 124px; height: 124px; }
+  .id-front .id-details { padding-inline: 9px; }
+  .id-front .id-details h2 { font-size: 15px; }
+  .id-front .id-details .id-number { font-size: 16px; }
+  .id-front .id-course { font-size: 13px; }
+  .id-front .id-course strong { font-size: 12px; }
+}
+@media (max-width: 800px) {
+  .id-lanyard { top: -54px; height: 126px; }
+}
